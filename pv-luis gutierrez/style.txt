@@ -1,0 +1,38 @@
+header
+{
+color: #0687ff;
+background-color: #73C6B6;
+/* Se copia y pega de font.google */
+font-family: "Pacifico", cursive;
+font-weight: 200;
+font-style: normal;
+}
+font {
+display: block;
+text-align: center;
+color: rgb(231, 55, 55);
+font-size: 2rem;
+font-weight: bold;
+padding: 2rem;
+}
+h2 {
+    font-family: "Rubik 80s Fade", system-ui;
+    font-weight: 400;
+    font-style: normal;
+  }
+  h3{
+    font-family: "Sarpanch", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  fieldset {
+    font-family: "Press Start 2P", system-ui;
+    font-weight: 200;
+    font-style: normal;
+  }
+h1{
+    font-family: "Chokokutai", system-ui;
+    font-weight: 400;
+    font-style: normal;
+  }
+  

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando...</title>
+    <style>
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            overflow: hidden; background: black; 
+        }
+        #video-fondo {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: contain; z-index: 1; background: black; 
+        }
+        /* Spinner opcional para indicar que algo está pasando */
+       /* Contenedor para centrar el spinner y el texto */
+        .loader-container {
+            position: fixed;
+            bottom: 40px; /* Separación del borde inferior */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+          
+    
+    /* Creamos el efecto iridiscente con un degradado circular */
+    
+    /* El 'mask' hace que solo se vea el borde (el hueco del centro) */
+   
+
+
+        }
+
+       .loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  z-index: 10;
+  
+  /* 1. El gradiente que crea la "estela" o "cometa" */
+  background: conic-gradient(
+    from 0deg,
+    transparent 2%, 
+   #ff0000, /* Color brillante (puedes cambiarlo por tu favorito) */
+    /* Segundo color para el efecto iridiscente */
+    #f17575,
+
+    transparent 30%
+  );
+  
+  /* 2. La máscara para que solo se vea el borde */
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #fff 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #fff 0);
+  
+  /* 3. DOS ANIMACIONES: Una para girar y otra para cambiar el tono (iridiscente) */
+  animation: 
+    spin 1s linear infinite, 
+    cambio-color 2s linear infinite;
+}
+
+/* Animación de rotación */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animación que hace que los colores del gradiente cambien solos */
+@keyframes cambio-color {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.loader-text {
+  color: rgb(160, 218, 25);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+  text-shadow: 1px 1px 5px black;
+  /* Opcional: que el texto también cambie de color */
+  animation: cambio-color 3s linear infinite;
+}
+
+       
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+    <div class="loader"></div>
+    <p class="loader-text">no hace nada pero esta cheve</p>
+</div>
+
+
+    <!-- Eliminamos el botón y añadimos 'autoplay' y 'muted' -->
+    <video id="video-fondo" playsinline autoplay muted>
+        <source src="img/medium.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        const video = document.getElementById('video-fondo');
+
+        // Redirección al terminar el video
+        video.onended = function() {
+            window.location.href = 'inicio.html';
+        };
+
+        // Backup: Si el video falla o no carga, redirigir tras 5 segundos
+        setTimeout(() => {
+            window.location.href = 'inicio.html';
+        }, 6000); 
+    </script>
+</body>
+</html>
